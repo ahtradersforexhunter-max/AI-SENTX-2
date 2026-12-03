@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --sentex-bg: #020B18;
+    --sentex-secondary: #041329;
+    --sentex-dashboard: #061A35;
+    --sentex-surface: #071D38;
+    --sentex-panel: #081B32;
+    --sentex-primary-blue: #007BFF;
+    --sentex-electric-blue: #008CFF;
+    --sentex-neon-cyan: #00C8FF;
+    --sentex-bright-cyan: #00DFFF;
+    --sentex-border: #07518A;
+    --sentex-glow: #006BFF;
+    --sentex-ink: #F1F7FF;
+    --sentex-secondary-text: #91B8DC;
+    --sentex-muted: #6486A8;
+    --sentex-online: #00D68F;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #020B18;
+    color: #F1F7FF;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.sentex-panel {
+  background: linear-gradient(165deg, rgba(7, 29, 56, 0.95) 0%, rgba(6, 26, 53, 0.92) 100%);
+  border: 1px solid rgba(0, 200, 255, 0.32);
+  box-shadow: 0 4px 24px rgba(0, 140, 255, 0.12), inset 0 1px 0 rgba(0, 200, 255, 0.18);
+  backdrop-filter: blur(14px);
+}
+
+.sentex-panel-active {
+  background: linear-gradient(165deg, rgba(8, 27, 50, 0.98) 0%, rgba(7, 29, 56, 0.94) 100%);
+  border: 1px solid rgba(0, 200, 255, 0.7);
+  box-shadow: 0 6px 30px rgba(0, 140, 255, 0.22), inset 0 1px 0 rgba(0, 200, 255, 0.35);
+  backdrop-filter: blur(16px);
+}
+
+.sentex-grid-bg {
+  background-color: #020B18;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -5%, rgba(0, 200, 255, 0.14), transparent 65%),
+    radial-gradient(circle at 82% 88%, rgba(0, 140, 255, 0.12), transparent 45%),
+    radial-gradient(circle at 15% 75%, rgba(0, 107, 255, 0.10), transparent 45%),
+    linear-gradient(rgba(7, 81, 138, 0.20) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(7, 81, 138, 0.20) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+@keyframes sentexCircuitFlow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sentex-circuit-trace {
+  stroke-dasharray: 6 10;
+  animation: sentexCircuitFlow 2.6s linear infinite;
+}
+
+/* Custom Cyan Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(4, 21, 34, 0.9);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 217, 255, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 217, 255, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
