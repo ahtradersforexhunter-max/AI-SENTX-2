@@ -25,7 +25,7 @@ function buildHardenedSandboxSrcDoc(rawHtml: string): string {
   if (/<head[^>]*>/i.test(rawHtml)) {
     return rawHtml.replace(/<head[^>]*>/i, (m) => `${m}\n${cspMeta}`);
   }
-  return `<!doctype html><html><head><meta charset="utf-8">${cspMeta}<style>body{margin:0;padding:12px;background:#F7FCF9;color:#0F2D20;font-family:system-ui,sans-serif;}</style></head><body>${rawHtml}</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8">${cspMeta}<style>body{margin:0;padding:12px;background:#071D38;color:#F1F7FF;font-family:system-ui,sans-serif;}</style></head><body>${rawHtml}</body></html>`;
 }
 
 export function extractHtmlFenceFromMarkdown(content: string): string | null {
@@ -107,23 +107,23 @@ export function DynamicVisualCard({
 
   const statusTone =
     payload.status === 'live'
-      ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+      ? 'bg-[#081B32] text-[#00D68F] border-[#07518A]'
       : payload.status === 'delayed'
-        ? 'bg-teal-50 text-teal-800 border-teal-300'
-        : 'bg-amber-50 text-amber-800 border-amber-300';
+        ? 'bg-[#081B32] text-[#00C8FF] border-[#07518A]'
+        : 'bg-[#081B32] text-amber-400 border-[#07518A]';
 
   if (payload.kind === 'image_card' && payload.imageDataUrl) {
     return (
-      <div className="mt-2 rounded-xl bg-[#F7FCF9] border border-[#BDE6CC] overflow-hidden p-2.5 space-y-2">
+      <div className="mt-2 rounded-xl bg-[#071D38] border border-[#07518A] overflow-hidden p-2.5 space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#065F46] truncate">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#F1F7FF] truncate">
+            <Sparkles className="w-3.5 h-3.5 text-[#00C8FF] shrink-0" />
             {payload.title || 'Generated Visual'}
           </span>
           <a
             href={payload.imageDataUrl}
             download={`sentex_image_${Date.now()}.png`}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#E9F8EF] border border-[#BDE6CC] hover:border-[#34D399] text-[10px] text-[#065F46] shrink-0"
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#081B32] border border-[#07518A] hover:border-[#00C8FF] text-[10px] text-[#00C8FF] shrink-0"
           >
             Download PNG
           </a>
@@ -132,9 +132,9 @@ export function DynamicVisualCard({
           src={payload.imageDataUrl}
           alt={payload.title || 'SENTEX generated image'}
           referrerPolicy="no-referrer"
-          className="w-full max-h-72 rounded-lg border border-[#BDE6CC] object-contain bg-white"
+          className="w-full max-h-72 rounded-lg border border-[#07518A] object-contain bg-[#020B18]"
         />
-        <div className="flex items-center justify-between text-[9px] text-[#5A7F6C]">
+        <div className="flex items-center justify-between text-[9px] text-[#91B8DC]">
           <span>{payload.provider}</span>
           <span>{payload.summary}</span>
         </div>
@@ -144,15 +144,15 @@ export function DynamicVisualCard({
 
   if (payload.kind === 'table' && payload.tableHeaders && payload.tableRows) {
     return (
-      <div className="mt-2 rounded-xl bg-[#F7FCF9] border border-[#BDE6CC] p-2.5 space-y-2">
+      <div className="mt-2 rounded-xl bg-[#071D38] border border-[#07518A] p-2.5 space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#0F2D20]">{payload.title}</span>
-          <span className="text-[9px] uppercase text-emerald-700">{payload.provider}</span>
+          <span className="text-xs font-semibold text-[#F1F7FF]">{payload.title}</span>
+          <span className="text-[9px] uppercase text-[#00C8FF]">{payload.provider}</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-[11px]">
             <thead>
-              <tr className="border-b border-[#BDE6CC] text-emerald-800">
+              <tr className="border-b border-[#07518A] text-[#00C8FF]">
                 {payload.tableHeaders.map((h) => (
                   <th key={h} className="py-1.5 px-2 font-semibold">{h}</th>
                 ))}
@@ -160,7 +160,7 @@ export function DynamicVisualCard({
             </thead>
             <tbody>
               {payload.tableRows.map((row, rIdx) => (
-                <tr key={rIdx} className="border-b border-[#E3F4EA] text-[#133627]">
+                <tr key={rIdx} className="border-b border-[#07518A]/50 text-[#F1F7FF]">
                   {row.map((cell, cIdx) => (
                     <td key={cIdx} className="py-1.5 px-2">{cell}</td>
                   ))}
@@ -175,10 +175,10 @@ export function DynamicVisualCard({
 
   if (payload.kind === 'html_preview' && payload.htmlCode) {
     return (
-      <div className="mt-2 rounded-xl bg-[#F7FCF9] border border-[#BDE6CC] overflow-hidden space-y-2 p-2.5">
+      <div className="mt-2 rounded-xl bg-[#071D38] border border-[#07518A] overflow-hidden space-y-2 p-2.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#065F46]">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#F1F7FF]">
+            <Sparkles className="w-3.5 h-3.5 text-[#00C8FF]" />
             {payload.title || 'Interactive HTML Preview'}
           </span>
           <div className="flex items-center gap-1">
@@ -186,8 +186,8 @@ export function DynamicVisualCard({
               onClick={() => setHtmlViewMode('preview')}
               className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] ${
                 htmlViewMode === 'preview'
-                  ? 'bg-[#86EFAC] text-[#064E3B] font-semibold'
-                  : 'bg-[#E9F8EF] text-[#375B49]'
+                  ? 'bg-gradient-to-r from-[#007BFF] to-[#00C8FF] text-[#F1F7FF] font-semibold'
+                  : 'bg-[#081B32] text-[#91B8RD]'
               }`}
             >
               <Eye className="w-3 h-3" /> Preview
@@ -196,8 +196,8 @@ export function DynamicVisualCard({
               onClick={() => setHtmlViewMode('code')}
               className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] ${
                 htmlViewMode === 'code'
-                  ? 'bg-[#86EFAC] text-[#064E3B] font-semibold'
-                  : 'bg-[#E9F8EF] text-[#375B49]'
+                  ? 'bg-gradient-to-r from-[#007BFF] to-[#00C8FF] text-[#F1F7FF] font-semibold'
+                  : 'bg-[#081B32] text-[#91B8DC]'
               }`}
             >
               <Code2 className="w-3 h-3" /> Code
@@ -209,10 +209,10 @@ export function DynamicVisualCard({
             sandbox="allow-scripts"
             srcDoc={buildHardenedSandboxSrcDoc(payload.htmlCode)}
             title={payload.title || 'Sandboxed HTML Widget'}
-            className="w-full h-64 rounded-lg border border-[#BDE6CC] bg-white"
+            className="w-full h-64 rounded-lg border border-[#07518A] bg-[#020B18]"
           />
         ) : (
-          <pre className="max-h-64 overflow-auto rounded-lg bg-white border border-[#BDE6CC] p-2 text-[10px] font-mono text-[#064E3B]">
+          <pre className="max-h-64 overflow-auto rounded-lg bg-[#020B18] border border-[#07518A] p-2 text-[10px] font-mono text-[#00C8FF]">
             {payload.htmlCode}
           </pre>
         )}
@@ -221,18 +221,18 @@ export function DynamicVisualCard({
   }
 
   return (
-    <div className="mt-2 rounded-xl bg-[#F7FCF9] border border-[#BDE6CC] p-3 space-y-2.5">
+    <div className="mt-2 rounded-xl bg-[#071D38] border border-[#07518A] p-3 space-y-2.5">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
           {payload.kind === 'news' ? (
-            <Newspaper className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <Newspaper className="w-3.5 h-3.5 text-[#00C8FF] shrink-0" />
           ) : payload.kind === 'gold' || payload.kind === 'markets' ? (
-            <TrendingUp className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <TrendingUp className="w-3.5 h-3.5 text-[#00C8FF] shrink-0" />
           ) : (
-            <Activity className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <Activity className="w-3.5 h-3.5 text-[#00C8FF] shrink-0" />
           )}
-          <span className="font-display text-xs font-semibold text-[#0F2D20] truncate">
+          <span className="font-display text-xs font-semibold text-[#F1F7FF] truncate">
             {payload.title}
           </span>
         </div>
@@ -254,14 +254,14 @@ export function DynamicVisualCard({
               onClick={() => void handleTimeframeSwitch(tf)}
               className={`px-2 py-0.5 rounded text-[10px] font-mono-tabular transition-colors ${
                 (payload.timeframe || '7d') === tf
-                  ? 'bg-[#86EFAC] text-[#064E3B] font-semibold'
-                  : 'bg-[#E9F8EF] border border-[#BDE6CC] text-[#065F46] hover:border-[#34D399]'
+                  ? 'bg-gradient-to-r from-[#007BFF] to-[#00C8FF] text-[#F1F7FF] font-semibold'
+                  : 'bg-[#081B32] border border-[#07518A] text-[#91B8DC] hover:border-[#00C8FF]'
               }`}
             >
               {tf}
             </button>
           ))}
-          {loadingTf && <span className="text-[10px] text-emerald-700 ml-1">Updating...</span>}
+          {loadingTf && <span className="text-[10px] text-[#00C8FF] ml-1">Updating...</span>}
         </div>
       )}
 
@@ -271,13 +271,13 @@ export function DynamicVisualCard({
           {payload.metrics.map((m) => (
             <div
               key={m.label}
-              className="rounded-lg bg-white border border-[#CBEAD7] px-2.5 py-1.5"
+              className="rounded-lg bg-[#081B32] border border-[#07518A] px-2.5 py-1.5"
             >
-              <div className="text-[10px] text-[#5A7F6C] truncate">{m.label}</div>
-              <div className="font-mono-tabular text-xs font-semibold text-[#0F2D20] truncate">
+              <div className="text-[10px] text-[#91B8DC] truncate">{m.label}</div>
+              <div className="font-mono-tabular text-xs font-semibold text-[#F1F7FF] truncate">
                 {m.value}
               </div>
-              {m.sublabel && <div className="text-[9px] text-emerald-700 truncate">{m.sublabel}</div>}
+              {m.sublabel && <div className="text-[9px] text-[#00C8FF] truncate">{m.sublabel}</div>}
             </div>
           ))}
         </div>
@@ -285,18 +285,18 @@ export function DynamicVisualCard({
 
       {/* Sparkline / Chart */}
       {chartGeometry && (
-        <div className="rounded-lg bg-white border border-[#CBEAD7] p-2 space-y-1">
+        <div className="rounded-lg bg-[#081B32] border border-[#07518A] p-2 space-y-1">
           <svg viewBox="0 0 260 68" className="w-full h-16 overflow-visible">
             <defs>
               <linearGradient id="sentexCardGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#34D399" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#34D399" stopOpacity="0.02" />
+                <stop offset="0%" stopColor="#00C8FF" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#00C8FF" stopOpacity="0.02" />
               </linearGradient>
             </defs>
             <polygon points={chartGeometry.area} fill="url(#sentexCardGrad)" />
-            <polyline fill="none" stroke="#10B981" strokeWidth="1.8" points={chartGeometry.line} />
+            <polyline fill="none" stroke="#00C8FF" strokeWidth="1.8" points={chartGeometry.line} />
           </svg>
-          <div className="flex justify-between text-[9px] font-mono-tabular text-[#5A7F6C]">
+          <div className="flex justify-between text-[9px] font-mono-tabular text-[#91B8DC]">
             <span>{chartGeometry.minLabel}</span>
             <span>
               Range: {chartGeometry.low} – {chartGeometry.high} {payload.unit || ''}
@@ -315,16 +315,16 @@ export function DynamicVisualCard({
               href={item.url}
               target="_blank"
               rel="noreferrer"
-              className="block rounded-lg bg-white border border-[#CBEAD7] hover:border-[#34D399] p-2 transition-colors"
+              className="block rounded-lg bg-[#081B32] border border-[#07518A] hover:border-[#00C8FF] p-2 transition-colors"
             >
               <div className="flex items-start justify-between gap-2">
-                <span className="text-[11px] font-medium text-[#0F2D20] leading-snug">
+                <span className="text-[11px] font-medium text-[#F1F7FF] leading-snug">
                   {item.title}
                 </span>
-                <ExternalLink className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
+                <ExternalLink className="w-3 h-3 text-[#00C8FF] shrink-0 mt-0.5" />
               </div>
-              <div className="flex items-center justify-between text-[9px] text-[#5A7F6C] mt-1">
-                <span className="text-emerald-700 font-medium">{item.publisher}</span>
+              <div className="flex items-center justify-between text-[9px] text-[#91B8DC] mt-1">
+                <span className="text-[#00C8FF] font-medium">{item.publisher}</span>
                 <span>{item.publishedAt}</span>
               </div>
             </a>
@@ -335,46 +335,46 @@ export function DynamicVisualCard({
       {/* Skills catalog browser */}
       {payload.kind === 'skills_catalog' && (
         <div className="space-y-2">
-          <div className="flex items-center gap-1.5 rounded-lg bg-white border border-[#BDE6CC] px-2.5 py-1">
-            <Search className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-1.5 rounded-lg bg-[#081B32] border border-[#07518A] px-2.5 py-1">
+            <Search className="w-3.5 h-3.5 text-[#00C8FF] shrink-0" />
             <input
               type="text"
               value={skillFilter}
               onChange={(e) => setSkillFilter(e.target.value)}
               placeholder={`Search ${(payload.skillTotalCount || TOTAL_INDEXED_SKILL_COUNT).toLocaleString()}+ skills...`}
-              className="flex-1 bg-transparent text-[11px] text-[#0F2D20] focus:outline-none"
+              className="flex-1 bg-transparent text-[11px] text-[#F1F7FF] placeholder:text-[#6486A8] focus:outline-none"
             />
           </div>
           <div className="space-y-1.5 max-h-60 overflow-y-auto pr-0.5">
             {filteredSkills.map((sk) => (
               <div
                 key={sk.id}
-                className="rounded-lg bg-white border border-[#CBEAD7] p-2 flex items-start justify-between gap-2"
+                className="rounded-lg bg-[#081B32] border border-[#07518A] p-2 flex items-start justify-between gap-2"
               >
                 <div className="min-w-0 space-y-0.5">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[11px] font-semibold text-[#0F2D20]">{sk.name}</span>
+                    <span className="text-[11px] font-semibold text-[#F1F7FF]">{sk.name}</span>
                     <span
                       className={`px-1.5 py-0.2 rounded text-[9px] uppercase font-medium border ${
                         sk.status === 'ready'
-                          ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                          ? 'bg-[#071D38] text-[#00D68F] border-[#07518A]'
                           : sk.status === 'needs_permission'
-                            ? 'bg-amber-50 text-amber-800 border-amber-300'
-                            : 'bg-[#E9F8EF] text-[#375B49] border-[#BDE6CC]'
+                            ? 'bg-[#071D38] text-amber-300 border-[#07518A]'
+                            : 'bg-[#071D38] text-[#91B8DC] border-[#07518A]'
                       }`}
                     >
                       {sk.status.replace('_', ' ')}
                     </span>
                   </div>
-                  <div className="text-[10px] text-[#4A6F5C]">{sk.description}</div>
+                  <div className="text-[10px] text-[#91B8DC]">{sk.description}</div>
                   {sk.requirementNote && (
-                    <div className="text-[9px] text-amber-700">{sk.requirementNote}</div>
+                    <div className="text-[9px] text-amber-400">{sk.requirementNote}</div>
                   )}
                 </div>
                 {onQuickCommand && (
                   <button
                     onClick={() => onQuickCommand(sk.commandExample)}
-                    className="px-2 py-1 rounded bg-[#D1FAE5] border border-[#6EE7B7] text-[10px] text-[#065F46] hover:bg-[#86EFAC] hover:text-[#064E3B] shrink-0 font-medium"
+                    className="px-2 py-1 rounded bg-[#071D38] border border-[#07518A] text-[10px] text-[#00C8FF] hover:bg-[#007BFF] hover:text-[#F1F7FF] shrink-0 font-medium transition-colors"
                   >
                     Try
                   </button>
@@ -386,9 +386,9 @@ export function DynamicVisualCard({
       )}
 
       {/* Footer Attribution */}
-      <div className="pt-1 border-t border-[#D7EFE0] flex flex-wrap items-center justify-between gap-2 text-[9px] text-[#5A7F6C]">
+      <div className="pt-1 border-t border-[#07518A] flex flex-wrap items-center justify-between gap-2 text-[9px] text-[#91B8DC]">
         <span>
-          Source: <strong className="text-emerald-700">{payload.provider}</strong>
+          Source: <strong className="text-[#00C8FF]">{payload.provider}</strong>
         </span>
         <div className="flex items-center gap-2">
           <span>{new Date(payload.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
@@ -397,7 +397,7 @@ export function DynamicVisualCard({
               href={payload.sourceUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-0.5 text-emerald-700 hover:underline font-medium"
+              className="inline-flex items-center gap-0.5 text-[#00C8FF] hover:underline font-medium"
             >
               Verify <ExternalLink className="w-2.5 h-2.5" />
             </a>

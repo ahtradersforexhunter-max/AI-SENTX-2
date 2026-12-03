@@ -2549,11 +2549,15 @@ export default function App() {
                 laptopHealth={laptopHealth}
                 onRefreshLaptopHealth={refreshLaptopHealth}
                 externalScreenshot={laptopScreenshotPreview}
+                laptopScreenshot={laptopScreenshotPreview}
+                setLaptopScreenshot={setLaptopScreenshotPreview}
                 onRequestSensitiveAction={async (conf) => {
                   await handleDispatchTask(conf.title, conf.description, conf.actionType, true, conf);
                 }}
-                onDispatchCommand={handleDispatchTask}
-                onLogEvent={(a, d, st) => logEvent(a, d, 'pc_control', st)}
+                onDispatchCommand={async (title, cmd, act, req) => {
+                  await handleDispatchTask(title, cmd, act, req);
+                }}
+                onLogEvent={(a, d, st) => logEvent(a, d, 'pc_control', st as any)}
               />
             )}
 
